@@ -5,7 +5,10 @@ import { ARGS } from '../ArgConfig';
 import { PrepareDirectory } from '../EamuseIO';
 import { Logger } from '../Logger';
 
-const EXEC_PATH = path.resolve((process as any).pkg ? path.dirname(process.argv0) : process.cwd());
+const EXEC_PATH = path.resolve(
+  process.env.ASPHYXIA_DATA_DIR ||
+    ((process as any).pkg ? path.dirname(process.argv0) : process.cwd())
+);
 const OLD_SAVE_PATH = path.join(EXEC_PATH, 'savedata.db');
 const NEW_SAVE_PATH = path.resolve(EXEC_PATH, ARGS.savedata);
 

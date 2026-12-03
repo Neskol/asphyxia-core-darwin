@@ -14,10 +14,16 @@ import { promises as fsp } from 'fs';
 import prettyBytes from 'pretty-bytes';
 
 const pkg: boolean = (process as any).pkg;
-const EXEC_PATH = path.resolve(pkg ? path.dirname(process.argv0) : process.cwd());
+const EXEC_PATH = path.resolve(
+  process.env.ASPHYXIA_DATA_DIR || (pkg ? path.dirname(process.argv0) : process.cwd())
+);
 
-export const PLUGIN_PATH = path.join(EXEC_PATH, 'plugins');
-export const ASSETS_PATH = path.join(pkg ? __dirname : `../build-env`, 'assets');
+export const PLUGIN_PATH = path.resolve(
+  process.env.ASPHYXIA_PLUGIN_DIR || path.join(EXEC_PATH, 'plugins')
+);
+export const ASSETS_PATH = path.resolve(
+  process.env.ASPHYXIA_ASSETS_DIR || path.join(pkg ? __dirname : `../build-env`, 'assets')
+);
 
 const SAVE_PATH = path.resolve(EXEC_PATH, ARGS.savedata);
 const COREDB_FILE = path.join(SAVE_PATH, 'core.db');

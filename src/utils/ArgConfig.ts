@@ -6,7 +6,10 @@ import { readFileSync, writeFileSync, accessSync } from 'fs';
 import { parse, stringify } from 'ini';
 import path from 'path';
 
-const EXEC_PATH = path.resolve((process as any).pkg ? path.dirname(process.argv0) : process.cwd());
+const EXEC_PATH = path.resolve(
+  process.env.ASPHYXIA_DATA_DIR ||
+    ((process as any).pkg ? path.dirname(process.argv0) : process.cwd())
+);
 const CONFIG_PATH = path.join(EXEC_PATH, 'config.ini');
 
 const parser = new ArgumentParser({
